@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  "Research console" palette — deep ink with warm parchment text and a single
+  signal-amber accent reserved for grounded/cited state. Abstention gets its own
+  cool slate so the honest "I don't know" reads as calm, not alarming.
+*/
+:root {
+  --ink-900: #0b0d0e;
+  --ink-800: #121517;
+  --ink-700: #181c1f;
+  --ink-600: #20262a;
+
+  --parchment: #ece6da;
+  --muted: #9aa0a6;
+  --faint: #5f676d;
+
+  --signal: #e8a33d; /* amber: grounded + cited */
+  --signal-dim: #b9822f;
+  --cite: #f0b860;
+
+  --abstain: #7fa6b8; /* cool slate: honest abstention */
+  --line: #262c30;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--ink-900);
+  color: var(--parchment);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+  Atmospheric background: a faint engineering grid plus two soft radial glows.
+  Fixed so it doesn't scroll with content, giving the page depth without weight.
+*/
+.bg-console {
+  background-color: var(--ink-900);
+  background-image:
+    radial-gradient(
+      900px circle at 12% -10%,
+      rgba(232, 163, 61, 0.07),
+      transparent 45%
+    ),
+    radial-gradient(
+      700px circle at 100% 0%,
+      rgba(127, 166, 184, 0.05),
+      transparent 40%
+    ),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    46px 46px,
+    46px 46px;
+  background-position:
+    0 0,
+    0 0,
+    -1px -1px,
+    -1px -1px;
+}
+
+/* Subtle film grain overlay for tactile texture. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Thin, themed scrollbars to match the console aesthetic. */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ink-600);
+  border-radius: 999px;
+  border: 2px solid var(--ink-900);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #2c3338;
+}
+
+/* Focus ring honoring keyboard users for accessibility. */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced-motion: disable the more theatrical animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

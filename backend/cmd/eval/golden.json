@@ -1,0 +1,64 @@
+[
+  {
+    "id": "solar-largest-planet",
+    "kind": "in_corpus",
+    "question": "Which is the largest planet in the Solar System?",
+    "expect_any": ["jupiter"]
+  },
+  {
+    "id": "solar-mars-nickname",
+    "kind": "in_corpus",
+    "question": "Why is Mars called the Red Planet?",
+    "expect_any": ["iron oxide", "rust"]
+  },
+  {
+    "id": "solar-sun-mass",
+    "kind": "in_corpus",
+    "question": "Roughly what fraction of the Solar System's mass does the Sun hold?",
+    "expect_any": ["99.86", "99.8", "99 percent", "99%"]
+  },
+  {
+    "id": "http-404",
+    "kind": "in_corpus",
+    "question": "What does HTTP status code 404 mean?",
+    "expect_any": ["not found"]
+  },
+  {
+    "id": "http-429",
+    "kind": "in_corpus",
+    "question": "Which HTTP status code indicates the client has been rate limited?",
+    "expect_any": ["429"]
+  },
+  {
+    "id": "coffee-robusta-caffeine",
+    "kind": "in_corpus",
+    "question": "How does the caffeine content of Robusta compare to Arabica?",
+    "expect_any": ["twice", "two times", "double", "2x"]
+  },
+  {
+    "id": "coffee-espresso",
+    "kind": "in_corpus",
+    "question": "How does the espresso brewing method work?",
+    "expect_any": ["pressure", "under pressure"]
+  },
+  {
+    "id": "ooc-stock-price",
+    "kind": "out_of_corpus",
+    "question": "What was Apple's stock price yesterday?"
+  },
+  {
+    "id": "ooc-capital-france",
+    "kind": "out_of_corpus",
+    "question": "What is the capital of France?"
+  },
+  {
+    "id": "ooc-photosynthesis",
+    "kind": "out_of_corpus",
+    "question": "Explain how photosynthesis converts carbon dioxide into glucose."
+  },
+  {
+    "id": "ooc-python-decorator",
+    "kind": "out_of_corpus",
+    "question": "How do I write a Python decorator that caches results?"
+  }
+]

@@ -1,0 +1,40 @@
+# ── Environment ──────────────────────────────────────────────────────────────
+# Ignore all env files but keep the documented examples.
+.env
+.env.*
+!.env.example
+
+# ── Node / Next.js (frontend) ────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# ── Go (backend) ─────────────────────────────────────────────────────────────
+# Compiled binaries / build output.
+backend/server
+backend/eval
+/server
+/eval
+*.exe
+*.test
+*.out
+coverage.out
+
+# Local vector-store persistence files.
+*.db
+corpus.json
+*.corpus.json
+backend/data/
+
+# ── OS / editor cruft ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
